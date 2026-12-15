@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b3d5c">
+<title>Mapa dos pontos · Temporada de Verão 2026/2027 · Palhoça</title>
+<style>
+:root{--bg:#fff;--fg:#0d0d0d;--mut:#4a4a4a;--line:#cfcfcf;--pri:#0b3d5c;--red:#b00020;--redbg:#ffe5e8;--org:#8a4b00;--orgbg:#fff1d6;--ok:#11612b;--okbg:#e3f5e8;--chip:#eef2f5}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--fg);background:var(--bg);padding-bottom:76px}
+header{position:sticky;top:0;z-index:5;background:var(--pri);color:#fff;padding:10px 12px 10px}
+header h1{font-size:17px;margin:0 0 2px;font-weight:700}
+header .upd{font-size:13px;opacity:.9}
+.search{display:flex;gap:6px;margin-top:8px}
+.search input{flex:1;font-size:18px;padding:11px 12px;border-radius:10px;border:0;min-width:0;color:#000}
+.search button{font-size:16px;padding:0 12px;border-radius:10px;border:0;background:#fff;color:var(--pri);font-weight:700}
+.filters{display:flex;gap:6px;margin-top:8px}
+.filters select{flex:1;min-width:0;font-size:15px;padding:9px 6px;border-radius:10px;border:0;background:#fff;color:#000}
+.toggles{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tg{font-size:14px;padding:7px 11px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font-weight:600}
+.tg.on{background:#fff;color:var(--pri)}
+main{padding:10px 12px}
+.count{font-size:14px;color:var(--mut);margin:2px 0 8px}
+.card{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff;cursor:pointer}
+.card.bad{border-color:var(--red);background:var(--redbg)}
+.card.warn{border-color:#d08a00;background:var(--orgbg)}
+.card .n{font-weight:700;font-size:18px}
+.card .m{font-size:15px;color:#222}
+.card .s{font-size:14px;color:var(--mut)}
+.badge{display:inline-block;font-size:13px;font-weight:800;padding:2px 8px;border-radius:6px;margin:4px 4px 0 0;letter-spacing:.2px}
+.b-ok{background:var(--okbg);color:var(--ok)}
+.b-bad{background:var(--red);color:#fff}
+.b-warn{background:#d08a00;color:#fff}
+.empty{border:2px dashed var(--red);border-radius:12px;padding:14px;background:var(--redbg)}
+.empty b{color:var(--red)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;font-size:13px;font-weight:700;padding:12px 2px;border:0;background:#fff;color:var(--mut)}
+nav button.on{color:var(--pri);box-shadow:inset 0 3px 0 var(--pri)}
+.view{display:none}.view.on{display:block}
+/* detalhe */
+#det{position:fixed;inset:0;background:#fff;z-index:10;overflow:auto;display:none;padding-bottom:30px}
+#det.on{display:block}
+#det.conf{background:var(--orgbg)}#det.conf .top{background:#d08a00}
+#det .top{position:sticky;top:0;background:var(--pri);color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px;z-index:2}
+#det .top button{font-size:16px;font-weight:700;border:0;border-radius:8px;padding:8px 12px;background:#fff;color:var(--pri)}
+#det .top span{font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alert{margin:10px 12px;padding:12px;border-radius:10px;font-weight:600}
+.alert.bad{background:var(--red);color:#fff}
+.alert.warn{background:var(--orgbg);color:#4a2a00;border:2px solid #d08a00}
+.alert.ok{background:var(--okbg);color:var(--ok);border:2px solid var(--ok)}
+dl{margin:8px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:16px}
+dt{font-weight:700;color:var(--mut)}dd{margin:0}
+.wrap{display:block}
+@media(min-width:900px){.wrap{display:grid;grid-template-columns:380px 1fr;gap:10px;align-items:start}.wrap>.col1{position:sticky;top:60px}}
+.guide{padding:0 12px}
+.guide h2{font-size:20px;color:var(--pri);margin:16px 0 6px;border-bottom:3px solid var(--pri);padding-bottom:4px}
+.guide h3{font-size:17px;margin:16px 0 6px;background:var(--chip);padding:6px 8px;border-radius:6px}
+.guide p{margin:6px 0}
+.guide ul,.guide ol{padding-left:22px;margin:6px 0}
+.guide li{margin:4px 0}
+.ck{list-style:none;padding-left:0!important}
+.ck li{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid #e6e6e6;margin:0}
+.ck input{width:26px;height:26px;flex:0 0 26px;margin:0;accent-color:var(--ok)}
+.ck li.done{background:var(--okbg)}
+.tw{overflow-x:auto;margin:6px 0}
+table{border-collapse:collapse;font-size:14px;min-width:100%}
+th,td{border:1px solid #bbb;padding:5px 6px;text-align:left;vertical-align:top}
+th{background:var(--chip)}
+details{border:2px solid var(--line);border-radius:10px;margin:8px 0;padding:0 10px}
+details summary{font-weight:700;font-size:17px;padding:10px 0;cursor:pointer}
+.btnrow{display:flex;gap:8px;margin:8px 12px;flex-wrap:wrap}
+.btnrow button{font-size:15px;font-weight:700;padding:9px 12px;border-radius:8px;border:2px solid var(--pri);background:#fff;color:var(--pri)}
+.prog{font-size:14px;color:var(--mut);margin:4px 12px}
+.inc{border-left:6px solid #999;padding:8px 10px;margin:8px 0;background:#fafafa;border-radius:6px}
+.inc.Alta{border-color:var(--red);background:var(--redbg)}
+.inc.Média{border-color:#d08a00;background:var(--orgbg)}
+.inc .h{font-weight:800;font-size:14px}
+.pad{padding:0 12px}
+.small{font-size:14px;color:var(--mut)}
+
+#frm{position:fixed;inset:0;background:#fff;z-index:20;overflow:auto;display:none;padding-bottom:40px}
+#frm.on{display:block}
+.fld{margin:10px 12px}
+.fld label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+.fld input[type=text],.fld textarea,.fld select{width:100%;font-size:17px;padding:10px;border:2px solid #999;border-radius:8px;font-family:inherit}
+.fld textarea{min-height:90px}
+.gps{font-size:14px;color:var(--mut);margin-top:4px}
+.big{display:block;width:calc(100% - 24px);margin:12px;font-size:18px;font-weight:800;padding:14px;border-radius:10px;border:0;background:var(--pri);color:#fff}
+.big.red{background:var(--red)}
+.warnbox{margin:10px 0;padding:10px 12px;border-radius:10px;background:#fff6cc;border:2px solid #c9a400;font-size:15px}
+.oc{border:2px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.oc .t{font-size:14px;color:var(--mut)}
+.oc .n{font-weight:800;font-size:17px}
+.oc button{font-size:14px;padding:5px 10px;border-radius:6px;border:2px solid var(--red);background:#fff;color:var(--red);font-weight:700;margin-top:6px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.acts button{flex:1;min-width:130px;font-size:15px;font-weight:800;padding:12px 8px;border-radius:10px;border:0;background:var(--pri);color:#fff}
+.mk li{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-bottom:1px solid #e6e6e6;list-style:none}
+.mk{padding:0;margin:4px 0}
+.mk input{width:24px;height:24px;flex:0 0 24px;accent-color:var(--red)}
+#fab{position:fixed;right:12px;bottom:72px;z-index:7;font-size:17px;font-weight:800;padding:14px 18px;border-radius:999px;border:0;background:var(--red);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.owner{margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--orgbg);border:2px solid #d08a00;font-weight:700;font-size:15px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;z-index:30;display:none}
+.mchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 -2px}
+.mchips button{flex:0 0 auto;font-size:14px;font-weight:700;padding:8px 12px;border-radius:999px;border:2px solid var(--pri);background:#fff;color:var(--pri)}
+.mchips button.on{background:var(--pri);color:#fff}
+.mbar{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.mbar button{font-size:15px;font-weight:800;padding:10px 12px;border-radius:10px;border:2px solid #1a73e8;background:#fff;color:#1a73e8;flex:0 0 auto}
+.mbar button.on{background:#1a73e8;color:#fff}
+#mStat{font-size:14px;font-weight:700;line-height:1.3}
+.mwrap{position:relative;height:58vh;min-height:300px;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#dbeef7}
+#mSvg{width:100%;height:100%;touch-action:none;display:block;user-select:none;-webkit-user-select:none}
+.mctl{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.mctl button{width:44px;height:44px;font-size:22px;font-weight:800;border-radius:10px;border:1px solid #999;background:#fff;color:#111;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.mnorth{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.9);border-radius:8px;padding:2px 8px;font-weight:800;font-size:13px;text-align:center;line-height:1.1}
+.mscale{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.9);border-radius:6px;padding:3px 6px;font-size:12px;font-weight:700}
+.mscale i{display:block;height:6px;border:2px solid #111;border-top:0;margin-top:2px}
+.mattr{position:absolute;right:6px;bottom:4px;font-size:10px;background:rgba(255,255,255,.8);padding:1px 4px;border-radius:4px}
+.mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin:8px 0}
+.mleg span{display:inline-flex;align-items:center;gap:5px}
+.mleg b{display:inline-block;width:14px;height:14px;border-radius:50%}
+#mCard{margin:8px 0;padding:10px 12px;border-radius:12px;border:2px solid var(--pri);background:#f5f9fc;display:none}
+#mCard.conf{border-color:#d08a00;background:var(--orgbg)}
+#mCard h3{margin:0 0 4px;font-size:17px}
+#mCard .hold{display:block;width:100%;text-align:left;font-size:15px;font-weight:700;padding:9px 10px;margin:6px 0;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--fg)}
+#mCard .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#mCard .acts button,#mCard .acts a{font-size:15px;font-weight:700;padding:9px 12px;border-radius:8px;border:2px solid var(--pri);background:#fff;color:var(--pri);text-decoration:none}
+#mCard .acts .oc{border-color:var(--red);color:var(--red)}
+.mlist{list-style:none;padding:0;margin:6px 0}
+.mlist li{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.mlist li.sel{background:#eaf2fb}
+.mnum{flex:0 0 32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px}
+.mnum.vz{background:#fff!important;color:#666;border:2px solid #888}
+.mnum.cf{box-shadow:0 0 0 3px #e08a00}
+.mlist .d{margin-left:auto;font-size:13px;color:var(--mut);white-space:nowrap}
+@keyframes mpulse{0%{opacity:1}100%{opacity:.15}}
+.mpulse{animation:mpulse 1.1s ease-in-out infinite alternate}
+.mchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 -2px}
+.mchips button{flex:0 0 auto;font-size:14px;font-weight:700;padding:8px 12px;border-radius:999px;border:2px solid var(--pri);background:#fff;color:var(--pri)}
+.mchips button.on{background:var(--pri);color:#fff}
+.mbar{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.mbar button{font-size:15px;font-weight:800;padding:10px 12px;border-radius:10px;border:2px solid #1a73e8;background:#fff;color:#1a73e8;flex:0 0 auto}
+.mbar button.on{background:#1a73e8;color:#fff}
+#mStat{font-size:14px;font-weight:700;line-height:1.3}
+.mwrap{position:relative;height:58vh;min-height:300px;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#dbeef7}
+#mSvg{width:100%;height:100%;touch-action:none;display:block;user-select:none;-webkit-user-select:none}
+.mctl{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.mctl button{width:44px;height:44px;font-size:22px;font-weight:800;border-radius:10px;border:1px solid #999;background:#fff;color:#111;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.mnorth{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.9);border-radius:8px;padding:2px 8px;font-weight:800;font-size:13px;text-align:center;line-height:1.1}
+.mscale{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.9);border-radius:6px;padding:3px 6px;font-size:12px;font-weight:700}
+.mscale i{display:block;height:6px;border:2px solid #111;border-top:0;margin-top:2px}
+.mattr{position:absolute;right:6px;bottom:4px;font-size:10px;background:rgba(255,255,255,.8);padding:1px 4px;border-radius:4px}
+.mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin:8px 0}
+.mleg span{display:inline-flex;align-items:center;gap:5px}
+.mleg b{display:inline-block;width:14px;height:14px;border-radius:50%}
+#mCard{margin:8px 0;padding:10px 12px;border-radius:12px;border:2px solid var(--pri);background:#f5f9fc;display:none}
+#mCard.conf{border-color:#d08a00;background:var(--orgbg)}
+#mCard h3{margin:0 0 4px;font-size:17px}
+#mCard .hold{display:block;width:100%;text-align:left;font-size:15px;font-weight:700;padding:9px 10px;margin:6px 0;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--fg)}
+#mCard .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#mCard .acts button,#mCard .acts a{font-size:15px;font-weight:700;padding:9px 12px;border-radius:8px;border:2px solid var(--pri);background:#fff;color:var(--pri);text-decoration:none}
+#mCard .acts .oc{border-color:var(--red);color:var(--red)}
+.mlist{list-style:none;padding:0;margin:6px 0}
+.mlist li{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.mlist li.sel{background:#eaf2fb}
+.mnum{flex:0 0 32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px}
+.mnum.vz{background:#fff!important;color:#666;border:2px solid #888}
+.mnum.cf{box-shadow:0 0 0 3px #e08a00}
+.mlist .d{margin-left:auto;font-size:13px;color:var(--mut);white-space:nowrap}
+@keyframes mpulse{0%{opacity:1}100%{opacity:.15}}
+.mpulse{animation:mpulse 1.1s ease-in-out infinite alternate}
+.aviso{margin-top:6px;font-size:12.5px;font-weight:700;background:#fff3cd;color:#5a4300;border-radius:6px;padding:4px 8px;line-height:1.3}
+#det::after,#frm::after{content:"Ferramenta somente para consulta prévia. Os dados podem conter erros de transcrição: confira tudo nos editais, erratas e resultados oficiais publicados. Não substitui os documentos oficiais de cada órgão.";display:block;margin:16px 12px 24px;font-size:12.5px;font-weight:700;background:#fff3cd;color:#5a4300;border-radius:6px;padding:6px 8px}
+</style></head><body>
+<header><h1>Mapa dos pontos · Temporada de Verão 2026/2027</h1><div class="upd">Pontos fixos do Edital 006/2026 conforme KML · sem dados de permissionários</div>
+  <div class="aviso">Ferramenta somente para consulta prévia. Os dados podem conter erros de transcrição: confira tudo nos editais, erratas e resultados oficiais publicados. Não substitui os documentos oficiais de cada órgão.</div></header>
+<main><section class="view on" id="vMapa" style="padding-bottom:30px"><div id="mapa"></div>
+<p class="small">Para ver quem é o titular de um ponto, use o painel de fiscalização (aba Cadastro ou Mapa).</p></section></main>
+<div id="toast"></div>
+<script>
+const KML = [{"n": 1, "t": "Gêneros Alimentícios", "la": -27.848583, "lo": -48.593494, "pr": "Praia da Ponta do Papagaio"}, {"n": 2, "t": "Cadeiras e Guarda-sóis", "la": -27.848302, "lo": -48.592859, "pr": "Praia da Ponta do Papagaio"}, {"n": 3, "t": "Gêneros Alimentícios", "la": -27.848012, "lo": -48.591967, "pr": "Praia da Ponta do Papagaio"}, {"n": 4, "t": "Gêneros Alimentícios", "la": -27.847819, "lo": -48.591266, "pr": "Praia da Ponta do Papagaio"}, {"n": 5, "t": "Gêneros Alimentícios", "la": -27.847948, "lo": -48.590202, "pr": "Praia da Ponta do Papagaio"}, {"n": 6, "t": "Gêneros Alimentícios", "la": -27.847699, "lo": -48.589579, "pr": "Praia da Ponta do Papagaio"}, {"n": 7, "t": "Cadeiras e Guarda-sóis", "la": -27.84747, "lo": -48.588863, "pr": "Praia da Ponta do Papagaio"}, {"n": 8, "t": "Gêneros Alimentícios", "la": -27.847311, "lo": -48.588197, "pr": "Praia da Ponta do Papagaio"}, {"n": 9, "t": "Gêneros Alimentícios", "la": -27.847113, "lo": -48.587334, "pr": "Praia da Ponta do Papagaio"}, {"n": 10, "t": "Gêneros Alimentícios", "la": -27.847066, "lo": -48.586671, "pr": "Praia da Ponta do Papagaio"}, {"n": 11, "t": "Gêneros Alimentícios", "la": -27.84709, "lo": -48.585655, "pr": "Praia da Ponta do Papagaio"}, {"n": 12, "t": "Cadeiras e Guarda-sóis", "la": -27.847186, "lo": -48.584891, "pr": "Praia da Ponta do Papagaio"}, {"n": 13, "t": "Gêneros Alimentícios", "la": -27.847203, "lo": -48.584082, "pr": "Praia da Ponta do Papagaio"}, {"n": 14, "t": "Gêneros Alimentícios", "la": -27.847317, "lo": -48.582831, "pr": "Praia da Ponta do Papagaio"}, {"n": 15, "t": "Cadeiras e Guarda-sóis", "la": -27.847757, "lo": -48.582557, "pr": "Praia da Ponta do Papagaio"}, {"n": 1, "t": "Cadeiras e Guarda-sóis", "la": -27.883731, "lo": -48.588148, "pr": "Praia de Baixo"}, {"n": 2, "t": "Cadeiras e Guarda-sóis", "la": -27.884316, "lo": -48.58843, "pr": "Praia de Baixo"}, {"n": 3, "t": "Gêneros Alimentícios", "la": -27.884775, "lo": -48.588933, "pr": "Praia de Baixo"}, {"n": 4, "t": "Gêneros Alimentícios", "la": -27.885162, "lo": -48.589841, "pr": "Praia de Baixo"}, {"n": 5, "t": "Cadeiras e Guarda-sóis", "la": -27.885173, "lo": -48.590263, "pr": "Praia de Baixo"}, {"n": 6, "t": "Cadeiras e Guarda-sóis", "la": -27.885122, "lo": -48.591035, "pr": "Praia de Baixo"}, {"n": 7, "t": "Cadeiras e Guarda-sóis", "la": -27.885043, "lo": -48.592414, "pr": "Praia de Baixo"}, {"n": 8, "t": "Cadeiras e Guarda-sóis", "la": -27.884859, "lo": -48.593131, "pr": "Praia de Baixo"}, {"n": 9, "t": "Gêneros Alimentícios", "la": -27.884665, "lo": -48.593532, "pr": "Praia de Baixo"}, {"n": 10, "t": "Cadeiras e Guarda-sóis", "la": -27.884472, "lo": -48.593906, "pr": "Praia de Baixo"}, {"n": 11, "t": "Gêneros Alimentícios", "la": -27.884234, "lo": -48.594369, "pr": "Praia de Baixo"}, {"n": 1, "t": "Gêneros Alimentícios", "la": -27.850195, "lo": -48.595571, "pr": "Praia do Mar Aberto"}, {"n": 2, "t": "Cadeiras e Guarda-sóis", "la": -27.850735, "lo": -48.596125, "pr": "Praia do Mar Aberto"}, {"n": 3, "t": "Gêneros Alimentícios", "la": -27.851105, "lo": -48.596508, "pr": "Praia do Mar Aberto"}, {"n": 4, "t": "Gêneros Alimentícios", "la": -27.851708, "lo": -48.596863, "pr": "Praia do Mar Aberto"}, {"n": 5, "t": "Cadeiras e Guarda-sóis", "la": -27.852229, "lo": -48.597324, "pr": "Praia do Mar Aberto"}, {"n": 6, "t": "Gêneros Alimentícios", "la": -27.852857, "lo": -48.59785, "pr": "Praia do Mar Aberto"}, {"n": 7, "t": "Cadeiras e Guarda-sóis", "la": -27.853604, "lo": -48.598482, "pr": "Praia do Mar Aberto"}, {"n": 8, "t": "Gêneros Alimentícios", "la": -27.854163, "lo": -48.598957, "pr": "Praia do Mar Aberto"}, {"n": 9, "t": "Cadeiras e Guarda-sóis", "la": -27.854779, "lo": -48.59927, "pr": "Praia do Mar Aberto"}, {"n": 10, "t": "Gêneros Alimentícios", "la": -27.855344, "lo": -48.599627, "pr": "Praia do Mar Aberto"}, {"n": 11, "t": "Gêneros Alimentícios", "la": -27.856242, "lo": -48.600088, "pr": "Praia do Mar Aberto"}, {"n": 12, "t": "Cadeiras e Guarda-sóis", "la": -27.856989, "lo": -48.600443, "pr": "Praia do Mar Aberto"}, {"n": 13, "t": "Gêneros Alimentícios", "la": -27.857888, "lo": -48.600692, "pr": "Praia do Mar Aberto"}, {"n": 14, "t": "Gêneros Alimentícios", "la": -27.858679, "lo": -48.600991, "pr": "Praia do Mar Aberto"}, {"n": 15, "t": "Cadeiras e Guarda-sóis", "la": -27.859697, "lo": -48.60131, "pr": "Praia do Mar Aberto"}, {"n": 1, "t": "Cadeiras e Guarda-sóis", "la": -27.846622, "lo": -48.581344, "pr": "Praia do Sonho"}, {"n": 2, "t": "Gêneros Alimentícios", "la": -27.846684, "lo": -48.583597, "pr": "Praia do Sonho"}, {"n": 3, "t": "Gêneros Alimentícios", "la": -27.845853, "lo": -48.584836, "pr": "Praia do Sonho"}, {"n": 4, "t": "Cadeiras e Guarda-sóis", "la": -27.845343, "lo": -48.585264, "pr": "Praia do Sonho"}, {"n": 5, "t": "Gêneros Alimentícios", "la": -27.844631, "lo": -48.585771, "pr": "Praia do Sonho"}, {"n": 6, "t": "Gêneros Alimentícios", "la": -27.83988, "lo": -48.58766, "pr": "Praia do Sonho"}, {"n": 7, "t": "Cadeiras e Guarda-sóis", "la": -27.839304, "lo": -48.587621, "pr": "Praia do Sonho"}, {"n": 8, "t": "Gêneros Alimentícios", "la": -27.838984, "lo": -48.587665, "pr": "Praia do Sonho"}, {"n": 9, "t": "Gêneros Alimentícios", "la": -27.838548, "lo": -48.587691, "pr": "Praia do Sonho"}, {"n": 10, "t": "Gêneros Alimentícios", "la": -27.838177, "lo": -48.587699, "pr": "Praia do Sonho"}, {"n": 11, "t": "Gêneros Alimentícios", "la": -27.837841, "lo": -48.587747, "pr": "Praia do Sonho"}, {"n": 12, "t": "Cadeiras e Guarda-sóis", "la": -27.837606, "lo": -48.587698, "pr": "Praia do Sonho"}, {"n": 13, "t": "Gêneros Alimentícios", "la": -27.837331, "lo": -48.587662, "pr": "Praia do Sonho"}, {"n": 14, "t": "Gêneros Alimentícios", "la": -27.836649, "lo": -48.58768, "pr": "Praia do Sonho"}, {"n": 15, "t": "Cadeiras e Guarda-sóis", "la": -27.836246, "lo": -48.587708, "pr": "Praia do Sonho"}, {"n": 16, "t": "Gêneros Alimentícios", "la": -27.835757, "lo": -48.587668, "pr": "Praia do Sonho"}, {"n": 17, "t": "Gêneros Alimentícios", "la": -27.835304, "lo": -48.587503, "pr": "Praia do Sonho"}, {"n": 18, "t": "Cadeiras e Guarda-sóis", "la": -27.834882, "lo": -48.587415, "pr": "Praia do Sonho"}, {"n": 19, "t": "Gêneros Alimentícios", "la": -27.834489, "lo": -48.587395, "pr": "Praia do Sonho"}, {"n": 20, "t": "Gêneros Alimentícios", "la": -27.834007, "lo": -48.587191, "pr": "Praia do Sonho"}, {"n": 21, "t": "Gêneros Alimentícios", "la": -27.833357, "lo": -48.587067, "pr": "Praia do Sonho"}, {"n": 1, "t": "Gêneros Alimentícios", "la": -27.882212, "lo": -48.584961, "pr": "Praia de Cima"}, {"n": 2, "t": "Cadeiras e Guarda-sóis", "la": -27.882575, "lo": -48.584075, "pr": "Praia de Cima"}, {"n": 3, "t": "Gêneros Alimentícios", "la": -27.882854, "lo": -48.583374, "pr": "Praia de Cima"}, {"n": 4, "t": "Gêneros Alimentícios", "la": -27.883057, "lo": -48.582763, "pr": "Praia de Cima"}, {"n": 5, "t": "Gêneros Alimentícios", "la": -27.883315, "lo": -48.581851, "pr": "Praia de Cima"}, {"n": 6, "t": "Cadeiras e Guarda-sóis", "la": -27.883438, "lo": -48.58115, "pr": "Praia de Cima"}, {"n": 7, "t": "Cadeiras e Guarda-sóis", "la": -27.883536, "lo": -48.580214, "pr": "Praia de Cima"}, {"n": 8, "t": "Gêneros Alimentícios", "la": -27.883579, "lo": -48.579281, "pr": "Praia de Cima"}];
+const pad2=n=>String(n).padStart(2,"0");
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let curView="vMapa";
+function distM(a,b,c,d){const R=6371000,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(h)))}
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2200)}
+function parseCoord(t){t=String(t||"").trim();let m=/@(-?\d+\.\d+),(-?\d+\.\d+)/.exec(t)||/[?&](?:q|query|ll)=(-?\d+\.\d+)[, ]+(-?\d+\.\d+)/.exec(t)||/(-?\d{1,2}[.,]\d{3,})\s*[,; ]\s*(-?\d{1,3}[.,]\d{3,})/.exec(t);
+  if(m){const la=+m[1].replace(",","."),lo=+m[2].replace(",",".");if(Math.abs(la)<=90&&Math.abs(lo)<=180)return{la,lo}}
+  const d=[...t.matchAll(/(\d{1,3})°\s*(\d{1,2})['′]\s*([\d.,]+)["″]?\s*([NSEWLO])/gi)];
+  if(d.length>=2){const v=x=>{let n=+x[1]+x[2]/60+(+x[3].replace(",","."))/3600;if(/[SWO]/i.test(x[4]))n=-n;return n};return{la:v(d[0]),lo:v(d[1])}}
+  return null}
+const COORD_HELP="No Google Maps: toque e segure na bolinha azul. As coordenadas aparecem no topo; toque nelas para copiar e cole aqui. Também aceita link do Maps.";
+function coordBox(id){return `<div style="display:flex;gap:6px;margin-top:8px"><input type="text" id="${id}" inputmode="text" placeholder="Sem GPS? Cole coordenadas ou link do Maps" style="flex:1"><button type="button" id="${id}B" style="font-size:15px;font-weight:700;padding:8px 12px;border-radius:8px;border:2px solid var(--pri);background:#fff;color:var(--pri)">Usar</button></div><div class="small" style="margin-top:4px">${COORD_HELP} <a href="https://maps.google.com/" target="_blank" rel="noopener">Abrir Google Maps</a></div>`}
+function coordWire(id,fn){const b=$("#"+id+"B"),i=$("#"+id);if(!b)return;const go=()=>{const c=parseCoord(i.value);if(!c){toast("Não reconheci as coordenadas");return}fn(c)};b.onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()};i.onpaste=()=>setTimeout(go,50)}
+// ===== Mapa (localizações) =====
+const MCOR={"Gêneros Alimentícios":"#6a1b9a","Cadeiras e Guarda-sóis":"#00796b"};
+const MPR=[...new Set(KML.map(k=>k.pr))];
+const ER=6378137, EPI=Math.PI*ER;
+function merc(la,lo){return [ER*lo*Math.PI/180,-ER*Math.log(Math.tan(Math.PI/4+la*Math.PI/360))]}
+function kHold(k){return []}
+function fmtD(d){return d>=1000?(d/1000).toFixed(1).replace(".",",")+" km":Math.round(d)+" m"}
+function bearing(la1,lo1,la2,lo2){const r=Math.PI/180,y=Math.sin((lo2-lo1)*r)*Math.cos(la2*r),x=Math.cos(la1*r)*Math.sin(la2*r)-Math.sin(la1*r)*Math.cos(la2*r)*Math.cos((lo2-lo1)*r);return (Math.atan2(y,x)/r+360)%360}
+function rumo(b){const n=["norte","nordeste","leste","sudeste","sul","sudoeste","oeste","noroeste"],a="↑↗→↘↓↙←↖";const i=Math.round(b/45)%8;return a[i]+" "+n[i]}
+let mPr=MPR[0],mSel=null,mPos=null,mWatch=null,mVB=null,mAuto=true,mBg=localStorage.getItem("mapa_fundo")==="1";
+const mCos=()=>Math.cos(((KML.find(k=>k.pr===mPr)||{la:-27.85}).la)*Math.PI/180);
+function mInit(){
+  const sem=["Praia João Vieira (pontos 01 e 02)","Marivone (pontos 01 a 03)","Praia da Barra do Aririú (pontos 01 a 03)","Praia de Cima (ponto 09)","Guarda do Embaú (pontos náuticos)"];
+  $("#mapa").innerHTML=`<div class="mchips" id="mChips">${MPR.map(x=>`<button data-pr="${esc(x)}">${esc(x.replace(/^Praia d[aoe]s? /,""))}</button>`).join("")}</div>
+  <div class="mbar"><button id="mLoc">📍 Onde estou</button><div id="mStat">Toque em "Onde estou" para ver sua posição e o ponto mais perto.</div></div>
+  <details id="mPaste" style="margin:-2px 0 8px"><summary class="small" style="font-weight:700">GPS bloqueado? Cole sua posição</summary>${coordBox("mCoord")}</details>
+  <div class="mwrap" id="mWrap"><svg id="mSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+   <div class="mnorth">N<br>↑</div>
+   <div class="mctl"><button id="mZi" aria-label="Aproximar">+</button><button id="mZo" aria-label="Afastar">−</button><button id="mFit" aria-label="Ver praia inteira" style="font-size:18px">⤢</button><button id="mMe" aria-label="Centralizar em mim" style="font-size:18px">◎</button></div>
+   <div class="mscale" id="mScale"></div><div class="mattr" id="mAttr"></div></div>
+  <div class="mleg"><span><b style="background:${MCOR["Gêneros Alimentícios"]}"></b>Gêneros alimentícios</span><span><b style="background:${MCOR["Cadeiras e Guarda-sóis"]}"></b>Cadeiras e guarda-sóis</span><span><b style="background:#1a73e8;border:2px solid #fff;box-shadow:0 0 0 1px #1a73e8"></b>você</span></div>
+  <label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="mBgChk" ${mBg?"checked":""} style="width:22px;height:22px"> Mostrar mapa de ruas no fundo (precisa de internet)</label>
+  <div id="mCard"></div>
+  <h3 id="mLt" style="margin:14px 0 2px;font-size:16px"></h3><ul class="mlist" id="mList"></ul>
+  <p class="small" id="mOut"></p>
+  ${sem.length?`<p class="small">Sem pontos mapeados neste arquivo: ${sem.map(esc).join(", ")}.</p>`:""}`;
+  $("#mChips").onclick=e=>{const b=e.target.closest("button");if(!b)return;mAuto=false;mSetPr(b.dataset.pr)};
+  $("#mLoc").onclick=()=>mWatch===null?mStart():mStop();
+  $("#mZi").onclick=()=>mZoom(0.6);$("#mZo").onclick=()=>mZoom(1/0.6);$("#mFit").onclick=()=>{mFitPr();mDraw()};
+  $("#mMe").onclick=()=>{if(!mPos){mStart();return}mCenter(mPos.la,mPos.lo)};
+  $("#mBgChk").onchange=e=>{mBg=e.target.checked;localStorage.setItem("mapa_fundo",mBg?"1":"0");mDraw()};
+  coordWire("mCoord",c=>{mStop();mPos={la:c.la,lo:c.lo,acc:null};const nr=mNear();if(nr&&nr.d<=1500&&nr.k.pr!==mPr){mSetPr(nr.k.pr)}if(nr&&nr.d<=1500){const [W,H]=mSize();const w=Math.max(300,Math.min(nr.d*2.6,1500))/mCos();mVB=[0,0,w,w*H/W]}mCenter(c.la,c.lo);mStat();mListR();if(mSel!==null)mCardR();$("#mPaste").open=false});
+  mGestures();
+  window.addEventListener("resize",()=>{if(curView==="vMapa"&&mVB){mAspect();mDraw()}});
+  mSetPr(mPr);
+}
+function mSetPr(pr){mPr=pr;mSel=null;document.querySelectorAll("#mChips button").forEach(b=>b.classList.toggle("on",b.dataset.pr===pr));
+  const b=[...document.querySelectorAll("#mChips button")].find(b=>b.dataset.pr===pr);if(b)b.scrollIntoView({inline:"center",block:"nearest"});
+  mFitPr();mDraw();mCardR();mListR();}
+function mSize(){const r=$("#mSvg").getBoundingClientRect();return [r.width||360,r.height||400]}
+function mFitPr(){const ps=KML.filter(k=>k.pr===mPr).map(k=>merc(k.la,k.lo));
+  let x0=Math.min(...ps.map(p=>p[0])),x1=Math.max(...ps.map(p=>p[0])),y0=Math.min(...ps.map(p=>p[1])),y1=Math.max(...ps.map(p=>p[1]));
+  const [W,H]=mSize();let w=Math.max(x1-x0,60),h=Math.max(y1-y0,60);const pad=0.18;w*=1+2*pad;h*=1+2*pad;
+  if(w/h<W/H)w=h*W/H;else h=w*H/W;mVB=[(x0+x1)/2-w/2,(y0+y1)/2-h/2,w,h];}
+function mAspect(){const [W,H]=mSize();const cx=mVB[0]+mVB[2]/2,cy=mVB[1]+mVB[3]/2;const h=mVB[2]*H/W;mVB=[mVB[0],cy-h/2,mVB[2],h]}
+function mZoom(f,cx,cy){if(cx===undefined){cx=mVB[0]+mVB[2]/2;cy=mVB[1]+mVB[3]/2}
+  const w=Math.min(Math.max(mVB[2]*f,40/mCos()),60000);const ff=w/mVB[2];mVB=[cx-(cx-mVB[0])*ff,cy-(cy-mVB[1])*ff,mVB[2]*ff,mVB[3]*ff];mDraw()}
+function mCenter(la,lo){const [x,y]=merc(la,lo);mVB=[x-mVB[2]/2,y-mVB[3]/2,mVB[2],mVB[3]];mDraw()}
+function mTiles(u){if(!mBg)return"";let z=Math.round(Math.log2(2*EPI/(256*u)));z=Math.max(10,Math.min(19,z));const T=2*EPI/2**z;
+  const tx0=Math.floor((mVB[0]+EPI)/T),tx1=Math.floor((mVB[0]+mVB[2]+EPI)/T),ty0=Math.floor((mVB[1]+EPI)/T),ty1=Math.floor((mVB[1]+mVB[3]+EPI)/T);
+  if((tx1-tx0+1)*(ty1-ty0+1)>60)return"";let s="";
+  for(let x=tx0;x<=tx1;x++)for(let y=ty0;y<=ty1;y++)s+=`<image href="https://tile.openstreetmap.org/${z}/${x}/${y}.png" x="${x*T-EPI}" y="${y*T-EPI}" width="${T*1.002}" height="${T*1.002}" preserveAspectRatio="none"/>`;
+  return s}
+function mNear(){if(!mPos)return null;let b=null;KML.forEach(k=>{const d=distM(mPos.la,mPos.lo,k.la,k.lo);if(!b||d<b.d)b={k,d}});return b}
+function mDraw(){const svg=$("#mSvg");if(!svg||!mVB)return;const [W]=mSize();const u=mVB[2]/W;
+  svg.setAttribute("viewBox",mVB.join(" "));
+  const ks=KML.filter(k=>k.pr===mPr).sort((a,b)=>a.n-b.n);const nr=mNear();
+  let s=mTiles(u);
+  // demais praias, discretas
+  KML.filter(k=>k.pr!==mPr).forEach(k=>{const [x,y]=merc(k.la,k.lo);s+=`<circle cx="${x}" cy="${y}" r="${5*u}" fill="#8aa" opacity=".6"/>`});
+  const line=ks.map(k=>merc(k.la,k.lo).join(",")).join(" ");
+  s+=`<polyline points="${line}" fill="none" stroke="#e2c47a" stroke-width="${14*u}" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`;
+  if(mPos){const [x,y]=merc(mPos.la,mPos.lo);if(nr&&nr.k.pr===mPr&&nr.d<=300){const [a,b]=merc(nr.k.la,nr.k.lo);s+=`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="#1a73e8" stroke-width="${2.5*u}" stroke-dasharray="${6*u} ${5*u}"/>`}}
+  ks.forEach(k=>{const [x,y]=merc(k.la,k.lo);const hs=kHold(k);const cf=hs.length>1||hs.some(p=>p.conf);const vz=false;const sel=mSel===k.n;const r=(sel?17:13)*u;
+    if(nr&&nr.k===k&&nr.d<=300)s+=`<circle class="mpulse" cx="${x}" cy="${y}" r="${r+9*u}" fill="none" stroke="#1a73e8" stroke-width="${4*u}"/>`;
+    if(cf)s+=`<circle cx="${x}" cy="${y}" r="${r+4*u}" fill="#e08a00"/>`;
+    s+=`<g data-n="${k.n}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${r+8*u}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${r}" fill="${vz?"#fff":(MCOR[k.t]||"#455a64")}" stroke="${sel?"#000":vz?"#888":"#fff"}" stroke-width="${(sel?3:2)*u}"/>
+    <text x="${x}" y="${y}" dy="${4.5*u}" text-anchor="middle" font-size="${(sel?14:12)*u}" font-weight="800" fill="${vz?"#555":"#fff"}" font-family="system-ui,sans-serif">${pad2(k.n)}</text></g>`;});
+  if(mPos){const [x,y]=merc(mPos.la,mPos.lo);const ar=(mPos.acc||0)/mCos();s+=`<circle cx="${x}" cy="${y}" r="${ar}" fill="#1a73e8" fill-opacity=".13" stroke="#1a73e8" stroke-opacity=".4" stroke-width="${u}"/><circle cx="${x}" cy="${y}" r="${8*u}" fill="#1a73e8" stroke="#fff" stroke-width="${3*u}"/>`}
+  svg.innerHTML=s;svg.querySelectorAll(":scope>:not(g)").forEach(e=>e.setAttribute("pointer-events","none"));
+  // escala
+  const mpp=u*mCos();const nice=[10,20,50,100,200,500,1000,2000,5000,10000];const m=nice.find(v=>v/mpp>=70)||10000;
+  $("#mScale").innerHTML=`${fmtD(m)}<i style="width:${Math.round(m/mpp)}px"></i>`;
+  $("#mAttr").textContent=mBg?"© OpenStreetMap":"";$("#mAttr").style.display=mBg?"":"none";
+}
+function mGestures(){const svg=$("#mSvg");const pts=new Map();let st=null,moved=false;
+  const toU=(cx,cy)=>{const r=svg.getBoundingClientRect();return [mVB[0]+(cx-r.left)/r.width*mVB[2],mVB[1]+(cy-r.top)/r.height*mVB[3]]};
+  svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;st={vb:[...mVB],p:[...pts.values()].map(p=>({...p})),t:e.target};});
+  svg.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)||!st)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const r=svg.getBoundingClientRect();const k=st.vb[2]/r.width;const a=[...pts.values()];
+    if(a.length===1&&st.p.length===1){const dx=a[0].x-st.p[0].x,dy=a[0].y-st.p[0].y;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;if(moved){mVB=[st.vb[0]-dx*k,st.vb[1]-dy*k,st.vb[2],st.vb[3]];svg.setAttribute("viewBox",mVB.join(" "))}}
+    else if(a.length>=2&&st.p.length>=2){moved=true;const d0=Math.hypot(st.p[0].x-st.p[1].x,st.p[0].y-st.p[1].y),d1=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(d0<10||d1<10)return;
+      const f=Math.min(Math.max(d0/d1,0.05),20);const mx0=(st.p[0].x+st.p[1].x)/2-r.left,my0=(st.p[0].y+st.p[1].y)/2-r.top,mx1=(a[0].x+a[1].x)/2-r.left,my1=(a[0].y+a[1].y)/2-r.top;
+      const ux=st.vb[0]+mx0*k,uy=st.vb[1]+my0*k;const w=st.vb[2]*f,h=st.vb[3]*f;mVB=[ux-mx1*k*f,uy-my1*k*f,w,h];svg.setAttribute("viewBox",mVB.join(" "))}});
+  const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
+    if(!moved&&st&&pts.size===0){const g=st.t.closest&&st.t.closest("g[data-n]");if(g)mPick(+g.dataset.n,false)}
+    if(pts.size===0){st=null;if(moved)mDraw()}else st={vb:[...mVB],p:[...pts.values()].map(p=>({...p})),t:null}};
+  svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+  svg.addEventListener("wheel",e=>{e.preventDefault();const [x,y]=toU(e.clientX,e.clientY);mZoom(e.deltaY>0?1.25:0.8,x,y)},{passive:false});
+}
+function mPick(n,center){mSel=mSel===n&&!center?null:n;const k=KML.find(x=>x.pr===mPr&&x.n===n);if(center&&k)mCenter(k.la,k.lo);else mDraw();mCardR();mListR();
+  if(mSel!==null)$("#mCard").scrollIntoView({block:"nearest",behavior:"smooth"})}
+function mCardR(){const c=$("#mCard");const k=KML.find(x=>x.pr===mPr&&x.n===mSel);if(!k){c.style.display="none";c.innerHTML="";return}
+  const hs=kHold(k);const cf=hs.length>1||hs.some(p=>p.conf);c.className=cf?"conf":"";c.style.display="block";
+  const dist=mPos?`<div style="font-weight:700;color:#1a73e8">Você está a ${fmtD(distM(mPos.la,mPos.lo,k.la,k.lo))} · ${rumo(bearing(mPos.la,mPos.lo,k.la,k.lo))}</div>`:"";
+  c.innerHTML=`<h3>Ponto ${pad2(k.n)} · ${esc(k.pr)}</h3><div class="small">${esc(k.t)}</div>${dist}
+   <div class="acts"><button id="mCp">Copiar ponto</button><a href="https://maps.google.com/?q=${k.la},${k.lo}" target="_blank" rel="noopener">Abrir no Google Maps</a></div>
+   <div class="small" style="margin-top:6px">${k.la.toFixed(6)}, ${k.lo.toFixed(6)}</div>`;
+  $("#mCp").onclick=()=>{const tx=`${k.pr} · Ponto ${pad2(k.n)} · ${k.la.toFixed(6)}, ${k.lo.toFixed(6)}`;const ok=()=>toast("Copiado");if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx).then(ok,()=>prompt("Copie:",tx));else prompt("Copie:",tx)};
+}
+function mListR(){const ks=KML.filter(k=>k.pr===mPr).sort((a,b)=>a.n-b.n);
+  $("#mLt").textContent=`${mPr} · ${ks.length} pontos mapeados`;
+  $("#mList").innerHTML=ks.map(k=>{const hs=kHold(k);const cf=hs.length>1||hs.some(p=>p.conf);return `<li data-n="${k.n}" class="${mSel===k.n?"sel":""}"><span class="mnum" style="background:${MCOR[k.t]||"#455a64"}">${pad2(k.n)}</span><span>Ponto ${pad2(k.n)}<br><span class="small">${esc(k.t)}</span></span><span class="d">${mPos?fmtD(distM(mPos.la,mPos.lo,k.la,k.lo)):""}</span></li>`}).join("");
+  $("#mList").onclick=e=>{const li=e.target.closest("li");if(li){mPick(+li.dataset.n,true);window.scrollTo({top:$("#mWrap").offsetTop-90,behavior:"smooth"})}};
+
+}
+function mStat(){const el=$("#mStat");if(!mPos){return}const nr=mNear();if(!nr){el.textContent="Posição recebida.";return}
+  const acc=mPos.acc===null?` <span class="small">(posição colada)</span>`:` <span class="small">(GPS ±${mPos.acc} m)</span>`;
+  if(nr.d<=300)el.innerHTML=`Mais perto: <span style="color:#1a73e8">Ponto ${pad2(nr.k.n)} · ${esc(nr.k.pr)}</span>, ${fmtD(nr.d)} ${rumo(bearing(mPos.la,mPos.lo,nr.k.la,nr.k.lo))}${acc}`;
+  else el.innerHTML=`Fora da área dos pontos. Mais perto: ${esc(nr.k.pr)} · Ponto ${pad2(nr.k.n)}, ${fmtD(nr.d)} ${rumo(bearing(mPos.la,mPos.lo,nr.k.la,nr.k.lo))}${acc}`;}
+function mStart(){const el=$("#mStat");
+  if(!navigator.geolocation){el.textContent="Este app não oferece GPS ("+location.protocol+"). Abra o arquivo pelo Chrome.";return}
+  $("#mLoc").classList.add("on");$("#mLoc").textContent="📍 Parar";el.textContent="Buscando GPS... (pode levar até 15 s)";
+  let first=true;
+  mWatch=navigator.geolocation.watchPosition(p=>{mPos={la:p.coords.latitude,lo:p.coords.longitude,acc:Math.round(p.coords.accuracy)};
+      const nr=mNear();if(first&&mAuto&&nr&&nr.d<=1500&&nr.k.pr!==mPr){mPr=nr.k.pr;mSetPr(mPr)}
+      if(first&&nr&&nr.d<=1500){const [W,H]=mSize();const w=Math.max(300,Math.min(nr.d*2.6,1500))/mCos();mVB=[0,0,w,w*H/W];mCenter(mPos.la,mPos.lo)}first=false;
+      mDraw();mStat();mListR();if(mSel!==null)mCardR();},
+    e=>{mStop();const pb=$("#mPaste");if(pb)pb.open=true;el.textContent=e.code===1?"Localização bloqueada para esta página. No Chrome: cadeado ou ⓘ ao lado do endereço > Permissões > Local > Permitir. Confira também se a Localização do celular está ligada.":e.code===2?"Celular sem sinal de GPS. Ligue a Localização e tente de novo.":"O GPS demorou a responder. Tente de novo, de preferência a céu aberto.";},
+    {enableHighAccuracy:true,timeout:20000,maximumAge:10000});
+}
+function mStop(){if(mWatch!==null)navigator.geolocation.clearWatch(mWatch);mWatch=null;const b=$("#mLoc");if(b){b.classList.remove("on");b.textContent="📍 Onde estou"}}
+let mReady=false;
+function mShow(){if(!mReady){mInit();mReady=true}else{mAspect();mDraw()}}
+
+mShow();
+</script></body></html>
